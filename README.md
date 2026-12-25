@@ -28,3 +28,8 @@ git pull
 
 Trabaja sobre **una copia** de cada cuaderno, en el repositorio de tu grupo. Si modificas el original, `git pull` puede dar
 conflictos.
+
+## Licencia
+
+El material se publica con licencia [Creative Commons Atribución 4.0 Internacional](LICENSE) (CC BY 4.0). Las tipografías de
+`docs/fonts/` tienen la suya, la SIL Open Font License, incluida en ese directorio.
