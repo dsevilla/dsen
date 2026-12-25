@@ -1,0 +1,12 @@
+# Lo que generan el entorno y los cuadernos
+.venv/
+.emulator/
+.kube/
+.cache/
+labs/
+.ipynb_checkpoints/
+__pycache__/
+
+# Credenciales: nunca en Git
+.env
+credentials
