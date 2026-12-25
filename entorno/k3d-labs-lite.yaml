@@ -1,0 +1,45 @@
+# Versión reducida de `k3d-labs.yaml` para equipos con poca memoria: 1 server + 3 agents.
+#
+#   make -C entorno k3d-up-lite
+#
+# Con CicloHub desplegado ocupa unos 1,7 GB, frente a 2,7 GB del clúster completo. Los nodos de
+# trabajo, sus zonas y sus etiquetas son los mismos, así que sirve para T5-T12. Solo se pierde el
+# apartado de etcd de `t06` (ampliación), que se omite solo: con un único server, k3s guarda
+# sus datos en SQLite y no en etcd.
+# La imagen debe ser la misma que en `k3d-labs.yaml`.
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: dsen-labs
+servers: 1
+agents: 3
+image: docker.io/rancher/k3s:v1.37.2-k3s1@sha256:21ea6e0fac4e3930c2ce8aa40ddd41a8b18cb3e9a0222c030dc005e7e88c4332
+subnet: auto
+kubeAPI:
+  host: "127.0.0.1"
+  hostPort: "6550"
+# Los puertos del Ingress (80/443 del serverlb -> host) NO se fijan aquí: los pasa
+# `k3d-create.sh` con --port, porque en cada máquina pueden estar ocupados
+# (K3D_INGRESS_PORT / K3D_INGRESS_TLS_PORT; por defecto 8480 y 8843).
+options:
+  k3d:
+    wait: true
+    timeout: "300s"
+  k3s:
+    extraArgs:
+      # Los servers no ejecutan cargas de usuario (CoreDNS, Traefik, servicelb y
+      # Metrics Server toleran este taint).
+      - arg: --node-taint=node-role.kubernetes.io/control-plane=true:NoSchedule
+        nodeFilters: [server:*]
+      # Con el disco del equipo al 85 % (valor de serie), kubelet borra las imágenes sin usar. Las de
+      # `ciclohub-ref` solo existen en local: los pods quedarían en ImagePullBackOff.
+      - arg: --kubelet-arg=image-gc-high-threshold=95
+        nodeFilters: [server:*, agent:*]
+      - arg: --kubelet-arg=image-gc-low-threshold=94
+        nodeFilters: [server:*, agent:*]
+    nodeLabels:
+      - {label: "topology.kubernetes.io/zone=zona-a", nodeFilters: ["agent:0"]}
+      - {label: "topology.kubernetes.io/zone=zona-b", nodeFilters: ["agent:1"]}
+      - {label: "topology.kubernetes.io/zone=zona-c", nodeFilters: ["agent:2"]}
+      - {label: "dsen/pool=general", nodeFilters: ["agent:0", "agent:1"]}
+      - {label: "dsen/pool=batch", nodeFilters: ["agent:2"]}

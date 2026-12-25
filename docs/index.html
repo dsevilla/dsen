@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Transparencias y prácticas de Desarrollo de Software en la Nube, Universidad de Murcia">
+<title>Desarrollo de Software en la Nube</title>
+<style>
+@font-face { font-family: Figtree; src: url(fonts/Figtree-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Figtree; src: url(fonts/Figtree-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(fonts/GeistMono-Regular.woff2) format("woff2"); font-display: swap; }
+:root { color-scheme: light; --navy: #18344f; --blue: #315a78; --clay: #ad6546; --paper: #fbf8f1; --ink: #202b34; --muted: #5c6870; --line: #d8ccba; }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 Figtree, system-ui, sans-serif; margin: 0; }
+header, main, footer { margin: 0 auto; max-width: 60rem; padding: 0 1.25rem; }
+header { border-bottom: 1px solid var(--line); padding-bottom: 2rem; padding-top: 3.5rem; }
+h1 { color: var(--navy); font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -.02em; line-height: 1.08; margin: 0 0 .75rem; text-wrap: balance; }
+h2 { color: var(--navy); font-size: 1.5rem; margin: 2.75rem 0 .75rem; }
+header p { color: var(--muted); margin: 0 0 1.25rem; }
+a { color: var(--blue); text-underline-offset: .2em; }
+a:hover { color: var(--clay); }
+a:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { align-items: baseline; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: .8rem 0; }
+li strong { flex: 1 1 18rem; }
+pre { background: var(--navy); border-radius: .4rem; color: #f8fafc; font: .95rem/1.6 "Geist Mono", monospace; overflow-x: auto; padding: 1rem 1.25rem; }
+code { font-family: "Geist Mono", monospace; font-size: .92em; }
+footer { color: var(--muted); font-size: .95rem; padding-bottom: 3rem; padding-top: 3rem; }
+</style>
+</head>
+<body>
+<header>
+<h1>Desarrollo de Software en la Nube</h1>
+<p>Máster en Ingeniería del Software, Universidad de Murcia. Curso 2026-2027.</p>
+<a href="https://github.com/dsevilla/dsen">Repositorio en GitHub</a>
+</header>
+<main>
+<h2>Teoría</h2>
+<p>Todavía no hay ningún tema publicado.</p>
+<h2>Prácticas</h2>
+<p>Todavía no hay ninguna práctica publicada.</p>
+<h2>Preparar el entorno</h2>
+<p>Las prácticas se hacen en tu ordenador, con un emulador de AWS y un clúster de Kubernetes que se ejecutan en Docker.</p>
+<pre>git clone https://github.com/dsevilla/dsen.git
+cd dsen
+make -C entorno check
+make -C entorno install</pre>
+<p>Qué hay que instalar y cómo se usa: <a href="https://github.com/dsevilla/dsen/blob/26-27/entorno/README.md">guía del entorno</a>.</p>
+</main>
+<footer>El material se publica a lo largo del curso. Para recibir lo nuevo, <code>git pull</code>.</footer>
+</body>
+</html>
