@@ -12,14 +12,30 @@
 :root { color-scheme: light; --navy: #18344f; --blue: #315a78; --clay: #ad6546; --paper: #fbf8f1; --ink: #202b34; --muted: #5c6870; --line: #d8ccba; }
 * { box-sizing: border-box; }
 body { background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 Figtree, system-ui, sans-serif; margin: 0; }
-header, main, footer { margin: 0 auto; max-width: 60rem; padding: 0 1.25rem; }
-header { border-bottom: 1px solid var(--line); padding-bottom: 2rem; padding-top: 3.5rem; }
+main, footer { padding: 0 max(1.25rem, 50% - 38rem); }
+main > * { max-width: 60rem; }
+/* La escena de `despliegue.js`: el lienzo ocupa toda la cabecera y la figura, el hueco `.escena` */
+header { border-bottom: 1px solid var(--line); display: grid; grid-template: "texto" "escena" 19rem "panel" / minmax(0, 1fr); overflow: hidden; padding: 2.5rem max(1.25rem, 50% - 38rem) 1.5rem; position: relative; }
+header canvas { height: 100%; inset: 0; position: absolute; width: 100%; }
+.texto { grid-area: texto; pointer-events: none; position: relative; }
+.texto a { pointer-events: auto; }
+.escena { grid-area: escena; pointer-events: none; }
+.panel { align-items: center; display: flex; flex-wrap: wrap; gap: .5rem .75rem; grid-area: panel; position: relative; }
+.panel[hidden] { display: none; }
+.panel output { flex: 1 0 100%; font: .9rem/1.5 "Geist Mono", monospace; white-space: pre-wrap; }
+.panel button { background: var(--paper); border: 1px solid var(--blue); border-radius: .4rem; color: var(--navy); cursor: pointer; font: inherit; font-size: .95rem; min-height: 2.75rem; padding: .3rem .9rem; }
+.panel button:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.panel p { flex: 1 0 100%; font-size: .95rem; margin: 0; }
+@media (min-width: 56rem) {
+  header { column-gap: 2rem; grid-template: "texto escena" 1fr "panel escena" auto / minmax(0, 5fr) minmax(0, 7fr); min-height: min(36rem, 78vh); padding-bottom: 2.5rem; padding-top: 4rem; }
+}
+@media print { header canvas, .escena, .panel { display: none; } }
 h1 { color: var(--navy); font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -.02em; line-height: 1.08; margin: 0 0 .75rem; text-wrap: balance; }
 h2 { color: var(--navy); font-size: 1.5rem; margin: 2.75rem 0 .75rem; }
 header p { color: var(--muted); margin: 0 0 1.25rem; }
 a { color: var(--blue); text-underline-offset: .2em; }
 a:hover { color: var(--clay); }
-a:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
 ul { list-style: none; margin: 0; padding: 0; }
 li { align-items: baseline; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: .8rem 0; }
 li strong { flex: 1 1 18rem; }
@@ -30,9 +46,18 @@ footer { color: var(--muted); font-size: .95rem; padding-bottom: 3rem; padding-t
 </head>
 <body>
 <header>
+<div class="texto">
 <h1>Desarrollo de Software en la Nube</h1>
 <p>Máster en Ingeniería del Software, Universidad de Murcia. Curso 2026-2027.</p>
 <a href="https://github.com/dsevilla/dsen">Repositorio en GitHub</a>
+</div>
+<div class="escena"></div>
+<div class="panel" hidden>
+<p>Esta portada es un despliegue. Haz clic en la figura para tirar unos pods: el clúster los repone.</p>
+<output aria-live="off"></output>
+<button type="button" data-accion="nodo">Tirar un nodo</button>
+<button type="button" data-accion="version">Desplegar otra versión</button>
+</div>
 </header>
 <main>
 <h2>Teoría</h2>
@@ -48,5 +73,6 @@ make -C entorno install</pre>
 <p>Qué hay que instalar y cómo se usa: <a href="https://github.com/dsevilla/dsen/blob/26-27/entorno/README.md">guía del entorno</a>.</p>
 </main>
 <footer>El material se publica a lo largo del curso. Para recibir lo nuevo, <code>git pull</code>. Licencia <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</footer>
+<script src="despliegue.js"></script>
 </body>
 </html>
