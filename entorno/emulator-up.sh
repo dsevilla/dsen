@@ -17,7 +17,8 @@ PORT="${2:-${EMULATOR_PORT:-9297}}"
 STATE="${3:-${EMULATOR_STATE:-.emulator}}"
 NAME="${EMULATOR_NAME:-dsen-emulator}"
 
-rm -rf "$STATE"
+# Solo la carpeta de este puerto: puede haber otro emulador en marcha
+rm -rf "$STATE/$PORT"
 mkdir -p "$STATE"
 chmod 0777 "$STATE" 2>/dev/null || true
 

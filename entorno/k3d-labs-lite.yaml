@@ -32,7 +32,7 @@ options:
       - arg: --node-taint=node-role.kubernetes.io/control-plane=true:NoSchedule
         nodeFilters: [server:*]
       # Con el disco del equipo al 85 % (valor de serie), kubelet borra las imágenes sin usar. Las de
-      # `ciclohub-ref` solo existen en local: los pods quedarían en ImagePullBackOff.
+      # `ciclohub-mock` solo existen en local: los pods quedarían en ImagePullBackOff.
       - arg: --kubelet-arg=image-gc-high-threshold=95
         nodeFilters: [server:*, agent:*]
       - arg: --kubelet-arg=image-gc-low-threshold=94
